@@ -6,6 +6,8 @@ import { GoogleLogin } from "@react-oauth/google";
 
 import "./MentorLogin.css";
 
+import { clearOtherRoleSessions } from "../../../utils/roleSession";
+
 import { API_BASE_URL } from "../../../config";
 
 function MentorLogin() {
@@ -59,6 +61,7 @@ function MentorLogin() {
             );
         }
 
+        clearOtherRoleSessions('mentor')
         dispatch(
             mentorLogin({
                 mentor:data.mentor,
@@ -126,6 +129,7 @@ function MentorLogin() {
             )
         }
 
+        clearOtherRoleSessions('mentor')
         dispatch(
     mentorLogin({
         mentor: data.mentor,

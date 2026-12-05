@@ -6,6 +6,8 @@ import {login} from '../../../store/slices/authSlice'
 
 import "./Login.css";
 
+import { clearOtherRoleSessions } from "../../../utils/roleSession";
+
 import {API_BASE_URL} from '../../../config'
 
 function Login() {
@@ -62,6 +64,7 @@ function Login() {
                 )
             }
 
+            clearOtherRoleSessions('user')
             dispatch(
                 login({
                     user:data.user,
@@ -130,6 +133,7 @@ function Login() {
             )
         }
 
+        clearOtherRoleSessions('user')
         dispatch(
             login({
                 user:data.user,

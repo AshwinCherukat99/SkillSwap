@@ -7,6 +7,8 @@ import "./AdminLogin.css";
 
 import { API_BASE_URL } from "../../../config";
 
+import { clearOtherRoleSessions } from "../../../utils/roleSession";
+
 function AdminLogin() {
     const navigate = useNavigate();
 
@@ -59,6 +61,7 @@ function AdminLogin() {
             );
         }
 
+        clearOtherRoleSessions('admin')
         dispatch(
             adminLogin({
                 admin:data.user,
